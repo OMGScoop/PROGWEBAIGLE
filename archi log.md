@@ -1,35 +1,63 @@
-Séance 1 (3h) 
-– Cadrage, Architecture & Initialisation techniqueRédaction du dossier de conception : modélisation de la base de données (MCD/MLD) et définition de la matrice des droits.
-Initialisation de l'environnement : configuration du projet Symfony (Back-end / API) et React (Front-end).
-Connexion de la base de données relationnelle (via Supabase / PostgreSQL) et création des premières entités.
+Séance 1 : Cadrage et Modélisation des Données (MCD / MLD)
+Objectif : Poser les fondations de la base de données en traduisant les règles métier du sujet (rôles, équipes, convocations, cycle de vie des articles).
 
-Séance 2 (3h) 
-– Site public & NavigationDéveloppement de la page d'accueil (présentation du groupement, actualités récentes, accès rapide aux équipes).
-Intégration des pages statiques (projet sportif, présentation des équipes, page de contact).
-Mise en place d'un design responsive (adapté mobile/tablette/PC) et d'une navigation fluide.
+Tâches :
 
-Séance 3 (3h) 
-– Authentification, Sécurité & RôlesMise en place du système d'authentification et gestion des comptes utilisateurs.
-Implémentation des différents profils (Visiteur, Rédacteur, Éducateur, Joueuse, Administrateur).
-Sécurisation des routes et application stricte des contrôles d'accès côté serveur (dans Symfony / Supabase).
+Analyser le cahier des charges et recenser les entités nécessaires.
 
-Séance 4 (3h) 
-– Gestion des articles et des médiasDéveloppement du module de rédaction d'articles (création, modification, brouillons).
-Implémentation du cycle de validation (Brouillon $\rightarrow$ En attente $\rightarrow$ Publié $\rightarrow$ Archivé).
-Gestion des médias, des images (avec texte alternatif) et des intégrations vidéo.
+Concevoir le diagramme de données (MCD / MLD) en respectant les contraintes strictes (ex. : une joueuse n'appartient qu'à une seule équipe, un utilisateur peut cumuler plusieurs rôles).
 
-Séance 5 (3h) 
-– Gestion des équipes et des joueusesCréation de l'interface de gestion des équipes et affectation des responsables (éducateurs).
-Gestion des joueuses en respectant la règle métier (une joueuse n'appartient qu'à une seule équipe).
-Activation/désactivation des comptes et filtrage des données personnelles selon le rôle.
+Organiser une validation croisée rapide avec les branches Front-end et Back-end pour s'assurer que le modèle de données convient à tout le monde.
 
-Séance 6 (3h) 
-– Module de convocations et suivi des réponsesCréation des formulaires de convocation pour les entraînements ou matchs (date, lieu, horaires, date limite).
-Espace joueuse : consultation des convocations et réponse (présente, absente, à confirmer avec horodatage).
-Tableau de suivi pour l'entraîneur (visualisation des réponses et des retardataires).
+Séance 2 : Infrastructure Supabase & Configuration de la BDD
+Objectif : Mettre en place l'environnement de stockage et les structures relationnelles.
 
-Séance 7 (3h) 
-– Finitions, Tests, Accessibilité & RenduVérification des exigences d'accessibilité (navigation clavier, contrastes) et de la responsivité.
-Création du script de peuplement (seeding) pour injecter un jeu de données fictif propre dans Supabase pour la démonstration.
-Rédaction de la documentation (README, guide utilisateur) et préparation de la soutenance.
+Tâches :
 
+Créer et configurer le projet sur Supabase (instance PostgreSQL).
+
+Traduire le MLD en scripts de création de tables (ou migrations) avec les clés étrangères, index et contraintes d'intégrité.
+
+Centraliser les paramètres de connexion et documenter les variables d'environnement (.env) pour le reste de la promotion.
+
+Séance 3 : Contrats d'API & Architecture n-tiers
+Objectif : Définir la communication entre React (Front) et Symfony (Back).
+
+Tâches :
+
+Formaliser les spécifications des endpoints REST (routes, méthodes HTTP : GET, POST, PUT, DELETE, et structures des objets JSON échangés).
+
+Documenter les flux de données pour que l'équipe Front-end sache exactement quoi appeler et ce que le Back-end doit renvoyer.
+
+Valider la séparation des responsabilités entre les trois niveaux (Présentation, Métier/API, Données).
+
+Séance 4 : Architecture de Sécurité & Matrice des Droits
+Objectif : Verrouiller les accès conformément aux exigences de sécurité du sujet.
+
+Tâches :
+
+Rédiger la matrice des droits complète (Visiteur, Rédacteur, Éducateur, Joueuse, Administrateur).
+
+Définir l'architecture d'authentification (gestion des tokens ou des sessions).
+
+Spécifier et documenter les règles de contrôle d'accès côté serveur (dans Symfony) pour empêcher toute tentative de contournement par l'interface.
+
+Séance 5 : Gestion des Médias & Script de Seeding (Jeu de données)
+Objectif : Préparer le stockage des fichiers et alimenter l'application pour les tests et la démo.
+
+Tâches :
+
+Définir l'architecture de gestion des médias (stockage des images, limites de taille, formats autorisés et gestion des textes alternatifs).
+
+Concevoir le script d'initialisation (seeding) pour injecter un jeu de données fictif propre et cohérent dans Supabase (comptes de test pour chaque rôle, équipes, articles, convocations).
+
+Séance 6 : Audit d'Intégrité, Tests de Sécurité & Documentation
+Objectif : Finaliser les livrables du dossier de conception et prouver la sécurité de l'application.
+
+Tâches :
+
+Effectuer des tests d'intrusion fonctionnels (tenter d'accéder aux données d'une équipe non autorisée pour valider que le serveur bloque bien la requête).
+
+Finaliser la rédaction du dossier de conception (schémas, choix technologiques, description des couches, matrice des droits).
+
+Rédiger le fichier README technique expliquant l'installation, le lancement et l'initialisation de Supabase pour le jury.
